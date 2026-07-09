@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --color-primary: #10b981; /* Emerald 500 */
+    --color-primary-hover: #059669; /* Emerald 600 */
+    --color-secondary: #ecfdf5; /* Emerald 50 */
+    
+    /* Light Theme (Default) */
+    --color-bg-light: #ffffff;
+    --color-bg-muted: #f8fafc; /* Slate 50 */
+    --color-text-main: #0f172a; /* Slate 900 */
+    --color-text-muted: #64748b; /* Slate 500 */
+    --color-border: #f1f5f9; /* Slate 100 */
+}
+
+@layer base {
+    :root {
+        --color-bg-light: #ffffff;
+        --color-bg-muted: #f8fafc;
+        --color-text-main: #0f172a;
+        --color-text-muted: #64748b;
+        --color-border: #f1f5f9;
+    }
+
+    .dark {
+        --color-bg-light: #0f172a; /* Slate 900 */
+        --color-bg-muted: #020617; /* Slate 950 */
+        --color-text-main: #f8fafc; /* Slate 50 */
+        --color-text-muted: #94a3b8; /* Slate 400 */
+        --color-border: #1e293b; /* Slate 800 */
+    }
+
+    body {
+        @apply bg-[var(--color-bg-muted)] text-[var(--color-text-main)] font-sans antialiased selection:bg-primary selection:text-white transition-colors duration-300;
+    }
+}
+
+@layer components {
+    .btn-primary {
+        @apply inline-flex items-center justify-center px-5 py-2.5 bg-[var(--color-primary)] text-white text-base font-medium rounded-lg hover:bg-[var(--color-primary-hover)] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-primary)] transition-colors duration-200 shadow-sm shadow-[var(--color-primary)]/30;
+    }
+    .btn-secondary {
+        @apply inline-flex items-center justify-center px-5 py-2.5 bg-[var(--color-secondary)] text-slate-800 text-base font-medium rounded-lg hover:bg-sky-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-secondary)] transition-colors duration-200 shadow-sm;
+    }
+    .card {
+        @apply bg-[var(--color-bg-light)] rounded-xl shadow-sm border border-[var(--color-border)] p-8 transition-all duration-300;
+    }
+    .form-input {
+        @apply w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-light)] text-[var(--color-text-main)] px-4 py-3 text-base outline-none transition-all focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/20;
+    }
+    .form-label {
+        @apply block text-sm font-semibold text-slate-700 dark:text-[var(--color-text-main)] mb-2;
+    }
+}
