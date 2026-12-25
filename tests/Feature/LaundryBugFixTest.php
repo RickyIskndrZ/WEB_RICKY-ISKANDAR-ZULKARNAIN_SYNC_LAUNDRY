@@ -349,6 +349,7 @@ class LaundryBugFixTest extends TestCase
 
         $this->assertSame(JSON_ERROR_NONE, json_last_error(), json_last_error_msg());
         $this->assertEquals(2, $decoded['version']);
+        $this->assertSame('public', $decoded['outputDirectory']);
         $this->assertArrayHasKey('api/index.php', $decoded['functions']);
         $this->assertSame('array', $decoded['env']['CACHE_STORE']);
         $this->assertSame('cookie', $decoded['env']['SESSION_DRIVER']);
