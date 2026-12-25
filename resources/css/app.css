@@ -30,6 +30,7 @@
     }
 
     .dark {
+        --color-secondary: rgba(16, 185, 129, 0.14); /* Emerald tint */
         --color-bg-light: #0f172a; /* Slate 900 */
         --color-bg-muted: #020617; /* Slate 950 */
         --color-text-main: #f8fafc; /* Slate 50 */
@@ -47,7 +48,7 @@
         @apply inline-flex items-center justify-center px-5 py-2.5 bg-[var(--color-primary)] text-white text-base font-medium rounded-lg hover:bg-[var(--color-primary-hover)] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-primary)] transition-colors duration-200 shadow-sm shadow-[var(--color-primary)]/30;
     }
     .btn-secondary {
-        @apply inline-flex items-center justify-center px-5 py-2.5 bg-[var(--color-secondary)] text-slate-800 text-base font-medium rounded-lg hover:bg-sky-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-secondary)] transition-colors duration-200 shadow-sm;
+        @apply inline-flex items-center justify-center px-5 py-2.5 bg-[var(--color-secondary)] text-slate-800 dark:text-emerald-300 text-base font-medium rounded-lg hover:bg-sky-300 dark:hover:bg-emerald-500/25 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-secondary)] transition-colors duration-200 shadow-sm;
     }
     .card {
         @apply bg-[var(--color-bg-light)] rounded-xl shadow-sm border border-[var(--color-border)] p-8 transition-all duration-300;

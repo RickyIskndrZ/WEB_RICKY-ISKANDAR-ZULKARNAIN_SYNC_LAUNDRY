@@ -113,6 +113,7 @@
                 </button>
             </form>
             
+            @if(auth()->user()->level?->level_name === 'Administrator')
             <form action="{{ route('report.reset') }}" method="POST" class="print:hidden" onsubmit="return confirm('PERINGATAN BAHAYA: Apakah Anda yakin ingin mereset/menghapus SEMUA data riwayat transaksi? Tindakan ini akan mengosongkan laporan omzet dan tidak dapat dibatalkan!')">
                 @csrf
                 @method('DELETE')
@@ -120,6 +121,7 @@
                     <i data-lucide="trash-2" class="w-4 h-4"></i> Reset Data
                 </button>
             </form>
+            @endif
 
             <a href="{{ route('report.print', request()->query()) }}" target="_blank" class="btn-secondary text-xs py-1.5 px-3 flex items-center gap-1.5 print:hidden">
                 <i data-lucide="printer" class="w-4 h-4"></i> Cetak Dokumen

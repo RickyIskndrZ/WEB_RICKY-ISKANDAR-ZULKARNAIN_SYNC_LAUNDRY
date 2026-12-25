@@ -51,8 +51,13 @@ class LaundryBugFixTest extends TestCase
 
     public function test_login_page_renders_successfully(): void
     {
+        $this->assertFileExists(public_path('images/login-illustration.jpg'));
+
         $response = $this->get('/login');
-        $response->assertOk()->assertSee('Selamat Datang');
+        $response->assertOk()
+            ->assertSee('Selamat Datang')
+            ->assertSee('images/login-illustration.jpg')
+            ->assertSee('autocomplete="current-password"', false);
     }
 
     public function test_pimpinan_cannot_access_tracking_or_archive_routes(): void
@@ -67,7 +72,10 @@ class LaundryBugFixTest extends TestCase
     public function test_pimpinan_report_and_dashboard_render_without_delete_button(): void
     {
         $response = $this->actingAs($this->pimpinan)->get(route('report.index'));
-        $response->assertOk()->assertDontSee('Hapus Riwayat');
+        $response->assertOk()->assertDontSee('Hapus Riwayat')->assertDontSee('Reset Data');
+
+        $this->actingAs($this->pimpinan)->delete(route('report.reset'))->assertForbidden();
+        $this->actingAs($this->admin)->get(route('report.index'))->assertOk()->assertSee('Reset Data');
 
         $dashboard = $this->actingAs($this->pimpinan)->get(route('dashboard'));
         $dashboard->assertOk()->assertSee('Lihat Laporan Omzet')->assertDontSee('Transaksi Baru');
@@ -303,6 +311,54 @@ class LaundryBugFixTest extends TestCase
         $this->assertEquals(2, $order->fresh()->order_status);
     }
 
+    public function test_payment_invoice_displays_accurate_method_before_payment(): void
+    {
+        $awal = TransOrder::create([
+            'id_customer' => $this->customer->id,
+            'order_code' => 'LAUNDRY-AWAL',
+            'order_date' => now(),
+            'order_end_date' => now()->addDays(1),
+            'order_status' => 0,
+            'total' => 10000,
+            'order_pay' => 0,
+            'order_change' => 0,
+        ]);
+        $awal->details()->create([
+            'id_service' => $this->service->id,
+            'qty' => 2,
+            'subtotal' => 10000,
+            'notes' => null,
+        ]);
+
+        $akhir = TransOrder::create([
+            'id_customer' => $this->customer->id,
+            'order_code' => 'LAUNDRY-AKHIR',
+            'order_date' => now(),
+            'order_end_date' => now()->addDays(1),
+            'order_status' => 0,
+            'total' => 10000,
+            'order_pay' => 0,
+            'order_change' => 0,
+        ]);
+        $akhir->details()->create([
+            'id_service' => $this->service->id,
+            'qty' => 2,
+            'subtotal' => 10000,
+            'notes' => '[BELUM_DITIMBANG]',
+        ]);
+
+        $this->actingAs($this->operator)
+            ->get(route('tracking.payment.edit', $awal->id))
+            ->assertOk()
+            ->assertSee('Bayar Langsung / Tunai')
+            ->assertDontSee('Bayar Nanti (Penimbangan)');
+
+        $this->actingAs($this->operator)
+            ->get(route('tracking.payment.edit', $akhir->id))
+            ->assertOk()
+            ->assertSee('Bayar Nanti (Penimbangan)');
+    }
+
     public function test_core_pages_render_and_admin_routes_are_protected(): void
     {
         $order = TransOrder::create([
@@ -351,6 +407,8 @@ class LaundryBugFixTest extends TestCase
         $this->assertEquals(2, $decoded['version']);
         $this->assertSame('public', $decoded['outputDirectory']);
         $this->assertArrayHasKey('api/index.php', $decoded['functions']);
+        $routeSources = array_column($decoded['routes'], 'src');
+        $this->assertContains('/images/(.*)', $routeSources);
         $this->assertSame('array', $decoded['env']['CACHE_STORE']);
         $this->assertSame('cookie', $decoded['env']['SESSION_DRIVER']);
         $this->assertSame('sync', $decoded['env']['QUEUE_CONNECTION']);

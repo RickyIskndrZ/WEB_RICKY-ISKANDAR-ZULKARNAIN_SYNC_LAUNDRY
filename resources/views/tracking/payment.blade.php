@@ -91,7 +91,7 @@
                         <i data-lucide="alert-circle" class="w-5 h-5"></i> BELUM LUNAS
                     </div>
                 @endif
-                <p class="text-xs text-slate-400 mt-2">Metode: <span class="font-bold text-[var(--color-text-muted)]">{{ $order->order_pay == 0 && !$isLunas ? 'Bayar Nanti (Penimbangan)' : 'Bayar Langsung / Tunai' }}</span></p>
+                <p class="text-xs text-slate-400 mt-2">Metode: <span class="font-bold text-[var(--color-text-muted)]">{{ str_contains($order->note, '[BELUM_DITIMBANG]') ? 'Bayar Nanti (Penimbangan)' : 'Bayar Langsung / Tunai' }}</span></p>
             </div>
         </div>
 

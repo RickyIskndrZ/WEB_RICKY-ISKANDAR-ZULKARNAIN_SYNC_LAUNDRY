@@ -26,7 +26,7 @@
 
         <div>
             <button onclick="window.location.reload()"
-                class="px-5 py-2.5 text-sm font-semibold text-[var(--color-primary)] bg-[var(--color-secondary)] border border-emerald-100 rounded-lg hover:bg-emerald-100 transition-colors flex items-center gap-2 shadow-sm">
+                class="px-5 py-2.5 text-sm font-semibold text-[var(--color-primary)] bg-[var(--color-secondary)] border border-emerald-100 dark:border-emerald-500/30 rounded-lg hover:bg-emerald-100 dark:hover:bg-emerald-500/20 transition-colors flex items-center gap-2 shadow-sm">
                 <i data-lucide="refresh-cw" class="w-4 h-4"></i> Refresh
             </button>
         </div>
@@ -38,69 +38,69 @@
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
         <!-- Card 1 -->
         <div
-            class="bg-gradient-to-br from-slate-50 to-white rounded-2xl p-5 border border-[var(--color-border)] shadow-sm relative overflow-hidden group hover:shadow-md transition-all">
+            class="bg-gradient-to-br from-slate-50 to-white dark:from-slate-900 dark:to-slate-900/80 rounded-2xl p-5 border border-[var(--color-border)] shadow-sm relative overflow-hidden group hover:shadow-md transition-all">
             <div class="flex justify-between items-start mb-2">
                 <p class="text-xs font-bold text-[var(--color-text-muted)] uppercase tracking-wider">Total Transaksi</p>
                 <div
-                    class="w-8 h-8 rounded-lg bg-slate-100 text-[var(--color-text-muted)] flex items-center justify-center shrink-0">
+                    class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-[var(--color-text-muted)] flex items-center justify-center shrink-0">
                     <i data-lucide="clipboard-list" class="w-4 h-4"></i>
                 </div>
             </div>
-            <p class="text-3xl font-black text-blue-600">{{ number_format($totalTransaksi, 0, ',', '.') }}
+            <p class="text-3xl font-black text-blue-600 dark:text-blue-400">{{ number_format($totalTransaksi, 0, ',', '.') }}
             </p>
             <p class="text-xs text-slate-400 mt-1">Semua waktu</p>
         </div>
 
         <!-- Card 2 -->
         <div
-            class="bg-gradient-to-br from-slate-50 to-white rounded-2xl p-5 border border-[var(--color-border)] shadow-sm relative overflow-hidden group hover:shadow-md transition-all">
+            class="bg-gradient-to-br from-slate-50 to-white dark:from-slate-900 dark:to-slate-900/80 rounded-2xl p-5 border border-[var(--color-border)] shadow-sm relative overflow-hidden group hover:shadow-md transition-all">
             <div class="flex justify-between items-start mb-2">
                 <p class="text-xs font-bold text-[var(--color-text-muted)] uppercase tracking-wider">Antrian (Baru)</p>
                 <div
-                    class="w-8 h-8 rounded-lg bg-slate-100 text-[var(--color-text-muted)] flex items-center justify-center shrink-0">
+                    class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-[var(--color-text-muted)] flex items-center justify-center shrink-0">
                     <i data-lucide="clock" class="w-4 h-4"></i>
                 </div>
             </div>
-            <p class="text-3xl font-black text-blue-600">{{ number_format($antrianBaru, 0, ',', '.') }}</p>
+            <p class="text-3xl font-black text-blue-600 dark:text-blue-400">{{ number_format($antrianBaru, 0, ',', '.') }}</p>
             <p class="text-xs text-slate-400 mt-1">Belum diambil</p>
         </div>
 
         <!-- Card 3 -->
         <div
-            class="bg-gradient-to-br from-slate-50 to-white rounded-2xl p-5 border border-[var(--color-border)] shadow-sm relative overflow-hidden group hover:shadow-md transition-all">
+            class="bg-gradient-to-br from-slate-50 to-white dark:from-slate-900 dark:to-slate-900/80 rounded-2xl p-5 border border-[var(--color-border)] shadow-sm relative overflow-hidden group hover:shadow-md transition-all">
             <div class="flex justify-between items-start mb-2">
                 <p class="text-xs font-bold text-[var(--color-text-muted)] uppercase tracking-wider">Selesai (Diambil)</p>
                 <div
-                    class="w-8 h-8 rounded-lg bg-slate-100 text-[var(--color-text-muted)] flex items-center justify-center shrink-0">
+                    class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-[var(--color-text-muted)] flex items-center justify-center shrink-0">
                     <i data-lucide="package-check" class="w-4 h-4"></i>
                 </div>
             </div>
-            <p class="text-3xl font-black text-blue-600">{{ number_format($selesaiDiambil, 0, ',', '.') }}
+            <p class="text-3xl font-black text-blue-600 dark:text-blue-400">{{ number_format($selesaiDiambil, 0, ',', '.') }}
             </p> <!-- ubah warnanya jadi biru atau hijau -->
             <p class="text-xs text-slate-400 mt-1">Sudah diambil</p>
         </div>
 
         <!-- Card 4 -->
         <div
-            class="bg-gradient-to-br from-slate-50 to-white rounded-2xl p-5 border border-[var(--color-border)] shadow-sm relative overflow-hidden group hover:shadow-md transition-all">
+            class="bg-gradient-to-br from-slate-50 to-white dark:from-slate-900 dark:to-slate-900/80 rounded-2xl p-5 border border-[var(--color-border)] shadow-sm relative overflow-hidden group hover:shadow-md transition-all">
             <div class="flex justify-between items-start mb-2">
                 <p class="text-xs font-bold text-[var(--color-text-muted)] uppercase tracking-wider">Hari Ini</p>
                 <div
-                    class="w-8 h-8 rounded-lg bg-slate-100 text-[var(--color-text-muted)] flex items-center justify-center shrink-0">
+                    class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-[var(--color-text-muted)] flex items-center justify-center shrink-0">
                     <i data-lucide="trending-up" class="w-4 h-4"></i>
                 </div>
             </div>
-            <p class="text-3xl font-black text-blue-600">{{ number_format($hariIni, 0, ',', '.') }}</p>
+            <p class="text-3xl font-black text-blue-600 dark:text-blue-400">{{ number_format($hariIni, 0, ',', '.') }}</p>
             <p class="text-xs text-slate-400 mt-1">Transaksi masuk</p>
         </div>
 
         <!-- Card 5 -->
         <div
-            class="bg-gradient-to-br from-slate-50 to-white rounded-2xl p-5 border border-[var(--color-border)] shadow-sm relative overflow-hidden group hover:shadow-md transition-all">
+            class="bg-gradient-to-br from-slate-50 to-white dark:from-slate-900 dark:to-slate-900/80 rounded-2xl p-5 border border-[var(--color-border)] shadow-sm relative overflow-hidden group hover:shadow-md transition-all">
             <div class="flex justify-between items-start mb-2">
                 <p class="text-xs font-bold text-[var(--color-text-muted)] uppercase tracking-wider">Total Pelanggan</p>
                 <div
-                    class="w-8 h-8 rounded-lg bg-slate-100 text-[var(--color-text-muted)] flex items-center justify-center shrink-0">
+                    class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-[var(--color-text-muted)] flex items-center justify-center shrink-0">
                     <i data-lucide="users" class="w-4 h-4"></i>
                 </div>
             </div>
@@ -108,22 +108,22 @@
             {{-- <p class="text-3xl font-black text-[var(--color-text-main)]">{{ number_format($totalPelanggan, 0, ',', '.') }}
             </p> --}}
 
-            <p class="text-3xl font-black text-blue-600">{{ number_format($totalPelanggan, 0, ',', '.') }}
+            <p class="text-3xl font-black text-blue-600 dark:text-blue-400">{{ number_format($totalPelanggan, 0, ',', '.') }}
             </p>
             <p class="text-xs text-slate-400 mt-1">Terdaftar</p>
         </div>
 
         <!-- Card 6 -->
         <div
-            class="bg-gradient-to-br from-slate-50 to-white rounded-2xl p-5 border border-[var(--color-border)] shadow-sm relative overflow-hidden group hover:shadow-md transition-all">
+            class="bg-gradient-to-br from-slate-50 to-white dark:from-slate-900 dark:to-slate-900/80 rounded-2xl p-5 border border-[var(--color-border)] shadow-sm relative overflow-hidden group hover:shadow-md transition-all">
             <div class="flex justify-between items-start mb-2">
                 <p class="text-xs font-bold text-[var(--color-text-muted)] uppercase tracking-wider">Pendapatan</p>
                 <div
-                    class="w-8 h-8 rounded-lg bg-slate-100 text-[var(--color-text-muted)] flex items-center justify-center shrink-0">
+                    class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-[var(--color-text-muted)] flex items-center justify-center shrink-0">
                     <i data-lucide="bar-chart" class="w-4 h-4"></i>
                 </div>
             </div>
-            <p class="text-xl lg:text-2xl font-black text-blue-600 truncate"
+            <p class="text-xl lg:text-2xl font-black text-blue-600 dark:text-blue-400 truncate"
                 title="Rp {{ number_format($totalPendapatan, 0, ',', '.') }}">Rp
                 {{ number_format($totalPendapatan, 0, ',', '.') }}</p>
             <p class="text-xs text-slate-400 mt-1">Semua waktu</p>
@@ -162,12 +162,12 @@
                                 <th class="py-4 px-6 w-2/12">Status</th>
                             </tr>
                         </thead>
-                        <tbody class="text-sm divide-y divide-slate-100">
+                        <tbody class="text-sm divide-y divide-slate-100 dark:divide-slate-800">
                             @forelse($transaksiTerbaru as $order)
                                 <tr class="hover:bg-[var(--color-bg-muted)]/50 transition-colors group">
                                     <td class="py-4 px-6">
                                         <span
-                                            class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-600 border border-blue-100">
+                                            class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-600 border border-blue-100 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30">
                                             {{ $order->order_code }}
                                         </span>
                                     </td>
@@ -183,17 +183,17 @@
                                     <td class="py-4 px-6">
                                         @if ($order->pickup)
                                             <span
-                                                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-600 border border-emerald-100">
+                                                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-600 border border-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30">
                                                 <i data-lucide="check-circle" class="w-3 h-3"></i> Diambil
                                             </span>
                                         @elseif($order->order_status == 0)
                                             <span
-                                                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-600 border border-amber-100">
+                                                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-600 border border-amber-100 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30">
                                                 <i data-lucide="clock" class="w-3 h-3"></i> Baru
                                             </span>
                                         @else
                                             <span
-                                                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-600 border border-blue-100">
+                                                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-600 border border-blue-100 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30">
                                                 <i data-lucide="play-circle" class="w-3 h-3"></i> Proses
                                             </span>
                                         @endif
@@ -250,19 +250,18 @@
             <!-- Info Sistem -->
             <div class="bg-[var(--color-bg-light)] rounded-2xl border border-[var(--color-border)] shadow-sm p-6">
                 <h3 class="text-sm font-bold text-[var(--color-text-main)] mb-4">Info Sistem</h3>
-                <div class="space-y-4">
-                    <div class="flex justify-left items-center text-sm py-1">
-                        <span class="text-[var(--color-text-muted)]">Role -> </span>
-                        <span class="font-bold text-[var(--color-text-main)]">
-                            {{ auth()->user()->level?->level_name ?? 'User' }}</span>
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center gap-3 text-sm py-1">
+                        <span class="text-[var(--color-text-muted)] shrink-0">Role</span>
+                        <span class="font-bold text-[var(--color-text-main)] text-right truncate">{{ auth()->user()->level?->level_name ?? 'User' }}</span>
                     </div>
-                    <div class="flex justify-left items-center text-sm py-1">
-                        <span class="text-[var(--color-text-muted)]">Login sebagai -> </span>
-                        <span class="font-medium text-[var(--color-text-main)]"> {{ auth()->user()->email }}</span>
+                    <div class="flex justify-between items-center gap-3 text-sm py-1">
+                        <span class="text-[var(--color-text-muted)] shrink-0">Login sebagai</span>
+                        <span class="font-medium text-[var(--color-text-main)] text-right truncate" title="{{ auth()->user()->email }}">{{ auth()->user()->email }}</span>
                     </div>
-                    <div class="flex justify-left items-center text-sm py-1">
-                        <span class="text-[var(--color-text-muted)]">Versi -> </span>
-                        <span class="font-bold text-[var(--color-primary)]"> LaundrySync v2.0</span>
+                    <div class="flex justify-between items-center gap-3 text-sm py-1">
+                        <span class="text-[var(--color-text-muted)] shrink-0">Versi</span>
+                        <span class="font-bold text-[var(--color-primary)] text-right">LaundrySync v2.0</span>
                     </div>
                 </div>
             </div>

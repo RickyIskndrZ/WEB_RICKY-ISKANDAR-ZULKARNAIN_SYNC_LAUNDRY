@@ -114,8 +114,8 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:admin,pimpinan')->group(function () {
         Route::get('/report', [\App\Http\Controllers\ReportController::class, 'index'])->name('report.index');
         Route::get('/report/print', [\App\Http\Controllers\ReportController::class, 'print'])->name('report.print');
-        Route::delete('/report/reset', [\App\Http\Controllers\ReportController::class, 'reset'])->name('report.reset');
     });
+    Route::middleware('role:admin')->delete('/report/reset', [\App\Http\Controllers\ReportController::class, 'reset'])->name('report.reset');
     
     /**
      * ZONA ARSIP (Admin & Operator)
