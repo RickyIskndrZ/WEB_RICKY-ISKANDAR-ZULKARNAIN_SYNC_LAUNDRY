@@ -125,7 +125,7 @@
             </tr>
             <tr>
                 <td>Plg</td>
-                <td>: {{ substr($order->customer->customer_name, 0, 15) }}{{ strlen($order->customer->customer_name) > 15 ? '...' : '' }}</td>
+                <td>: {{ substr($order->customer?->customer_name ?? '-', 0, 15) }}{{ strlen($order->customer?->customer_name ?? '-') > 15 ? '...' : '' }}</td>
             </tr>
         </table>
         

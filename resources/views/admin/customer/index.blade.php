@@ -13,13 +13,6 @@
     </a>
 </div>
 
-@if(session('success'))
-<div class="bg-emerald-50 text-emerald-600 p-4 rounded-lg text-sm mb-6 flex gap-3 items-start border border-emerald-100">
-    <i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>
-    <span>{{ session('success') }}</span>
-</div>
-@endif
-
 <div class="card overflow-hidden p-0">
     <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">

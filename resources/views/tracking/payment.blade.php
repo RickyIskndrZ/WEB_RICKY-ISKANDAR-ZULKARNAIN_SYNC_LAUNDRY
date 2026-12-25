@@ -72,12 +72,12 @@
         <div class="px-8 md:px-10 py-8 bg-[var(--color-bg-muted)]/50 flex flex-col md:flex-row justify-between gap-6 print:bg-transparent print:flex-row print:py-4 print:border-b print:border-[var(--color-border)]">
             <div>
                 <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Ditagihkan Kepada:</p>
-                <h3 class="text-lg font-bold text-[var(--color-text-main)]">{{ $order->customer->customer_name }}</h3>
+                <h3 class="text-lg font-bold text-[var(--color-text-main)]">{{ $order->customer?->customer_name ?? 'Pelanggan Tidak Diketahui' }}</h3>
                 <p class="text-sm text-[var(--color-text-muted)] mt-1 flex items-center gap-2">
-                    <i data-lucide="phone" class="w-4 h-4 text-slate-400"></i> {{ $order->customer->phone ?? '-' }}
+                    <i data-lucide="phone" class="w-4 h-4 text-slate-400"></i> {{ $order->customer?->phone ?? '-' }}
                 </p>
                 <p class="text-sm text-[var(--color-text-muted)] mt-1 flex items-start gap-2 max-w-xs">
-                    <i data-lucide="map-pin" class="w-4 h-4 text-slate-400 shrink-0 mt-0.5"></i> {{ $order->customer->address ?? 'Alamat tidak tersedia' }}
+                    <i data-lucide="map-pin" class="w-4 h-4 text-slate-400 shrink-0 mt-0.5"></i> {{ $order->customer?->address ?? 'Alamat tidak tersedia' }}
                 </p>
             </div>
             <div class="text-left md:text-right flex flex-col items-start md:items-end justify-center print:text-right print:items-end">
@@ -122,7 +122,7 @@
 
                                 <!-- [var(--color-text-main)] -->
 
-                                <td class="py-4 text-right text-[var(--color-text-muted)] font-medium">Rp {{ number_format($detail->service->price, 0, ',', '.') }}</td>
+                                <td class="py-4 text-right text-[var(--color-text-muted)] font-medium">Rp {{ number_format($detail->service?->price ?? 0, 0, ',', '.') }}</td>
                                 <td class="py-4 text-right font-bold text-[var(--color-text-main)]">Rp {{ number_format($detail->subtotal, 0, ',', '.') }}</td>
                             </tr>
                         @endforeach

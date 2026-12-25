@@ -13,22 +13,6 @@
     </a>
 </div>
 
-@if(session('success'))
-<div class="bg-emerald-50 text-emerald-600 p-4 rounded-lg text-sm mb-6 flex gap-3 items-start border border-emerald-100">
-    <i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>
-    <span>{{ session('success') }}</span>
-</div>
-@endif
-
-@if($errors->any())
-<div class="bg-red-50 text-red-500 p-4 rounded-lg text-sm mb-6 flex gap-3 items-start border border-red-100">
-    <i data-lucide="alert-circle" class="w-5 h-5 shrink-0"></i>
-    <span>{{ $errors->first() }}</span>
-</div>
-@endif
-
-
-
 <div class="card overflow-hidden p-0">
     <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
@@ -48,10 +32,10 @@
                     </td>
                     <td class="py-4 px-6">
                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium 
-                            @if($user->level->level_name == 'Administrator') bg-purple-50 text-purple-600 border border-purple-100/50
-                            @elseif($user->level->level_name == 'Operator') bg-blue-50 text-blue-600 border border-blue-100/50
+                            @if($user->level?->level_name == 'Administrator') bg-purple-50 text-purple-600 border border-purple-100/50
+                            @elseif($user->level?->level_name == 'Operator') bg-blue-50 text-blue-600 border border-blue-100/50
                             @else bg-amber-50 text-amber-600 border border-amber-100/50 @endif">
-                            {{ $user->level->level_name }}
+                            {{ $user->level?->level_name ?? '-' }}
                         </span>
                     </td>
                     <td class="py-4 px-6 text-right">

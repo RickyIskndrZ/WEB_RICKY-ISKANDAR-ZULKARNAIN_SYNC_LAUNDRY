@@ -171,7 +171,7 @@
                     {{ optional($order->pickup)->pickup_date ? \Carbon\Carbon::parse($order->pickup->pickup_date)->format('d/m/Y H:i') : \Carbon\Carbon::parse($order->updated_at)->format('d/m/Y H:i') }}
                 </td>
                 <td class="text-center">{{ $order->order_code }}</td>
-                <td>{{ $order->customer->customer_name }}</td>
+                <td>{{ $order->customer?->customer_name ?? 'Pelanggan Tidak Diketahui' }}</td>
                 <td class="text-right">{{ number_format($order->total, 0, ',', '.') }}</td>
             </tr>
             @empty

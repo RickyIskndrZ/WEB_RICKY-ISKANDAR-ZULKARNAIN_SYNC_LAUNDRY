@@ -2,9 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-
 use App\Models\TypeOfService;
+use Illuminate\Http\Request;
 
 class ServiceController extends Controller
 {
@@ -21,13 +20,13 @@ class ServiceController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'service_name' => 'required|string|max:255',
             'price' => 'required|numeric|min:0',
             'description' => 'nullable|string',
         ]);
 
-        TypeOfService::create($request->all());
+        TypeOfService::create($validated);
         return redirect()->route('service.index')->with('success', 'Layanan berhasil ditambahkan.');
     }
 
@@ -38,13 +37,13 @@ class ServiceController extends Controller
 
     public function update(Request $request, TypeOfService $service)
     {
-        $request->validate([
+        $validated = $request->validate([
             'service_name' => 'required|string|max:255',
             'price' => 'required|numeric|min:0',
             'description' => 'nullable|string',
         ]);
 
-        $service->update($request->all());
+        $service->update($validated);
         return redirect()->route('service.index')->with('success', 'Layanan berhasil diperbarui.');
     }
 

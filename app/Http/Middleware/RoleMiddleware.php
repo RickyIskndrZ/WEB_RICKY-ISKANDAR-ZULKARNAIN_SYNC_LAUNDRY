@@ -20,7 +20,7 @@ class RoleMiddleware
         }
 
         $user = auth()->user();
-        $userLevel = $user->level->level_name ?? '';
+        $userLevel = $user->level?->level_name ?? '';
 
         $roleMap = [
             'admin' => 'Administrator',

@@ -11,16 +11,6 @@
         </div>
     </div>
 
-    @if(session('success'))
-        <div class="p-4 rounded-xl bg-green-50/80 border border-green-200 text-green-700 flex items-start gap-3 backdrop-blur-sm">
-            <i data-lucide="check-circle-2" class="w-5 h-5 text-green-500 shrink-0 mt-0.5"></i>
-            <div>
-                <h4 class="font-semibold">Berhasil</h4>
-                <p class="text-sm">{{ session('success') }}</p>
-            </div>
-        </div>
-    @endif
-
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <!-- Informasi Profil (Kiri) -->
         <div class="col-span-1 space-y-6">
@@ -54,16 +44,16 @@
                 @enderror
                 <h2 class="text-xl font-bold text-[var(--color-text-main)]">{{ auth()->user()->name }}</h2>
                 <p class="text-[var(--color-primary)] font-medium text-sm mt-1 mb-4 flex items-center gap-1.5 justify-center">
-                    <i data-lucide="shield" class="w-4 h-4"></i> {{ auth()->user()->level->level_name }}
+                    <i data-lucide="shield" class="w-4 h-4"></i> {{ auth()->user()->level?->level_name ?? 'User' }}
                 </p>
                 
                 <div class="w-full h-px bg-[var(--color-border)] my-2"></div>
                 
                 <div class="w-full text-left mt-3 space-y-3">
                     <div>
-                        <p class="text-xs font-semibold text-[var(--color-text-muted)] uppercase tracking-wider mb-1">Username</p>
-                        <p class="text-sm font-medium text-[var(--color-text-main)] flex items-center gap-2">
-                            <i data-lucide="user" class="w-4 h-4 text-slate-400"></i> {{ auth()->user()->username }}
+                        <p class="text-xs font-semibold text-[var(--color-text-muted)] uppercase tracking-wider mb-1">Email</p>
+                        <p class="text-sm font-medium text-[var(--color-text-main)] flex items-center gap-2 break-all">
+                            <i data-lucide="mail" class="w-4 h-4 text-slate-400 shrink-0"></i> {{ auth()->user()->email }}
                         </p>
                     </div>
                     <div>
@@ -79,7 +69,7 @@
                 <div class="flex items-start gap-3">
                     <i data-lucide="info" class="w-5 h-5 text-blue-500 shrink-0 mt-0.5"></i>
                     <p class="text-xs text-blue-800 dark:text-blue-300 leading-relaxed">
-                        Saat ini Anda hanya dapat mengubah kata sandi. Untuk mengubah Nama atau Username, silakan hubungi Administrator sistem.
+                        Saat ini Anda hanya dapat mengubah kata sandi. Untuk mengubah Nama atau Email, silakan hubungi Administrator sistem.
                     </p>
                 </div>
             </div>
@@ -125,7 +115,7 @@
                                 </div>
                                 <input type="password" name="password" required 
                                     class="w-full pl-10 pr-4 py-2.5 bg-[var(--color-bg-light)] border border-[var(--color-border)] text-[var(--color-text-main)] rounded-xl text-sm focus:ring-2 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] transition-all @error('password') border-red-500 focus:ring-red-500 @enderror"
-                                    placeholder="Minimal 6 karakter">
+                                    placeholder="Minimal 8 karakter">
                             </div>
                             @error('password')
                                 <p class="text-red-500 text-xs mt-1.5 flex items-center gap-1"><i data-lucide="alert-circle" class="w-3 h-3"></i> {{ $message }}</p>

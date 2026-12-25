@@ -2,11 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-
-use App\Models\User;
 use App\Models\Level;
-use Illuminate\Support\Facades\Hash;
+use App\Models\User;
+use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
@@ -24,19 +22,14 @@ class UserController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'id_level' => 'required|exists:level,id',
             'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:user',
+            'email' => 'required|string|email|max:255|unique:user,email',
             'password' => 'required|string|min:8',
         ]);
 
-        User::create([
-            'id_level' => $request->id_level,
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-        ]);
+        User::create($validated);
 
         return redirect()->route('user.index')->with('success', 'Pengguna berhasil ditambahkan.');
     }
@@ -49,19 +42,18 @@ class UserController extends Controller
 
     public function update(Request $request, User $user)
     {
-        $request->validate([
+        $validated = $request->validate([
             'id_level' => 'required|exists:level,id',
             'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:user,email,' . $user->id,
+            'email' => 'required|string|email|max:255|unique:user,email,'.$user->id,
             'password' => 'nullable|string|min:8',
         ]);
 
-        $data = $request->except('password');
-        if ($request->filled('password')) {
-            $data['password'] = Hash::make($request->password);
+        if (empty($validated['password'])) {
+            unset($validated['password']);
         }
 
-        $user->update($data);
+        $user->update($validated);
         return redirect()->route('user.index')->with('success', 'Pengguna berhasil diperbarui.');
     }
 

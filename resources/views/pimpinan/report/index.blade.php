@@ -134,7 +134,9 @@
                     <th class="py-3 px-6 font-medium">Kode Order</th>
                     <th class="py-3 px-6 font-medium">Pelanggan</th>
                     <th class="py-3 px-6 font-medium text-right">Nilai Transaksi (Rp)</th>
+                    @if(in_array(auth()->user()->level?->level_name, ['Administrator', 'Operator']))
                     <th class="py-3 px-6 font-medium text-center print:hidden">Aksi</th>
+                    @endif
                 </tr>
             </thead>
             <tbody class="text-sm">
@@ -142,8 +144,9 @@
                 <tr class="border-b border-slate-50 last:border-0 hover:bg-[var(--color-bg-muted)]/50 transition-colors">
                     <td class="py-4 px-6 text-[var(--color-text-muted)]">{{ optional($order->pickup)->pickup_date ? \Carbon\Carbon::parse($order->pickup->pickup_date)->format('d M Y, H:i') : '-' }}</td>
                     <td class="py-4 px-6 font-medium text-[var(--color-text-main)]">{{ $order->order_code }}</td>
-                    <td class="py-4 px-6">{{ $order->customer->customer_name }}</td>
+                    <td class="py-4 px-6">{{ $order->customer?->customer_name ?? 'Pelanggan Tidak Diketahui' }}</td>
                     <td class="py-4 px-6 text-right font-medium text-[var(--color-primary)]">{{ number_format($order->total, 0, ',', '.') }}</td>
+                    @if(in_array(auth()->user()->level?->level_name, ['Administrator', 'Operator']))
                     <td class="py-4 px-6 text-center print:hidden">
                         <form action="{{ route('transaction.destroy', $order->id) }}" method="POST" class="inline-block" onsubmit="return confirm('Apakah Anda yakin ingin menghapus/membatalkan data riwayat transaksi ini?')">
                             @csrf
@@ -153,10 +156,11 @@
                             </button>
                         </form>
                     </td>
+                    @endif
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="5" class="py-8 text-center text-[var(--color-text-muted)]">
+                    <td colspan="{{ in_array(auth()->user()->level?->level_name, ['Administrator', 'Operator']) ? 5 : 4 }}" class="py-8 text-center text-[var(--color-text-muted)]">
                         Belum ada transaksi yang selesai.
                     </td>
                 </tr>

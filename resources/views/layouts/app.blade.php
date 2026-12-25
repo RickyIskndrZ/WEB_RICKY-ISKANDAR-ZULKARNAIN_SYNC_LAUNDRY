@@ -52,7 +52,7 @@
                     @endif
                     <div class="flex flex-col flex-1 min-w-0">
                         <span class="text-sm font-bold text-[var(--color-text-main)] truncate">{{ auth()->user()->name }}</span>
-                        <span class="text-xs font-medium text-[var(--color-primary)] truncate">{{ auth()->user()->level->level_name }}</span>
+                        <span class="text-xs font-medium text-[var(--color-primary)] truncate">{{ auth()->user()->level?->level_name ?? 'User' }}</span>
                     </div>
                     <i data-lucide="chevron-right" class="w-4 h-4 text-[var(--color-text-muted)] group-hover:text-[var(--color-primary)] transition-colors"></i>
                 </a>
@@ -65,7 +65,7 @@
                     <i data-lucide="layout-dashboard" class="w-5 h-5"></i> Dashboard
                 </a>
                 
-                @if(auth()->user()->level->level_name === 'Administrator')
+                @if(auth()->user()->level?->level_name === 'Administrator')
                     <div class="pt-4 pb-2">
                         <p class="px-3 text-xs font-bold text-slate-400 uppercase tracking-wider">Master Data</p>
                     </div>
@@ -80,7 +80,7 @@
                     </a>
                 @endif
                 
-                @if(in_array(auth()->user()->level->level_name, ['Administrator', 'Operator']))
+                @if(in_array(auth()->user()->level?->level_name, ['Administrator', 'Operator']))
                     <div class="pt-4 pb-2">
                         <p class="px-3 text-xs font-bold text-slate-400 uppercase tracking-wider">Operasional</p>
                     </div>
@@ -98,7 +98,7 @@
                     </a>
                 @endif
                 
-                @if(in_array(auth()->user()->level->level_name, ['Administrator', 'Pimpinan']))
+                @if(in_array(auth()->user()->level?->level_name, ['Administrator', 'Pimpinan']))
                     <div class="pt-4 pb-2">
                         <p class="px-3 text-xs font-bold text-slate-400 uppercase tracking-wider">Laporan</p>
                     </div>
@@ -150,7 +150,7 @@
                 <a href="{{ route('profile.index') }}" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
                     <div class="flex flex-col text-right hidden sm:flex">
                         <span class="text-sm font-semibold leading-tight">{{ auth()->user()->name }}</span>
-                        <span class="text-xs text-[var(--color-text-muted)]">{{ auth()->user()->level->level_name }}</span>
+                        <span class="text-xs text-[var(--color-text-muted)]">{{ auth()->user()->level?->level_name ?? 'User' }}</span>
                     </div>
                     @php
                         $navPhotoPath = 'storage/profile_photos/user_' . auth()->user()->id . '.jpg';
@@ -168,6 +168,11 @@
             </div>
         </header>
         @endauth
+
+        <!-- Global Flash Messages -->
+        <div class="print:hidden">
+            @include('components.flash-messages')
+        </div>
 
         <!-- Main Content -->
         <main class="flex-grow p-6 sm:p-8 lg:p-10 w-full print:p-0">
@@ -190,43 +195,41 @@
         // Dark Mode Logic
         var themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
         var themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+        var themeToggleBtn = document.getElementById('theme-toggle');
 
-        // Change the icons inside the button based on previous settings
+        // Apply saved or system color scheme even on guest pages (e.g. login)
         if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            themeToggleLightIcon.classList.remove('hidden');
+            if (themeToggleLightIcon) themeToggleLightIcon.classList.remove('hidden');
             document.documentElement.classList.add('dark');
         } else {
-            themeToggleDarkIcon.classList.remove('hidden');
+            if (themeToggleDarkIcon) themeToggleDarkIcon.classList.remove('hidden');
             document.documentElement.classList.remove('dark');
         }
 
-        var themeToggleBtn = document.getElementById('theme-toggle');
+        if (themeToggleBtn && themeToggleDarkIcon && themeToggleLightIcon) {
+            themeToggleBtn.addEventListener('click', function() {
+                themeToggleDarkIcon.classList.toggle('hidden');
+                themeToggleLightIcon.classList.toggle('hidden');
 
-        themeToggleBtn.addEventListener('click', function() {
-            // toggle icons inside button
-            themeToggleDarkIcon.classList.toggle('hidden');
-            themeToggleLightIcon.classList.toggle('hidden');
-
-            // if set via local storage previously
-            if (localStorage.getItem('color-theme')) {
-                if (localStorage.getItem('color-theme') === 'light') {
-                    document.documentElement.classList.add('dark');
-                    localStorage.setItem('color-theme', 'dark');
+                if (localStorage.getItem('color-theme')) {
+                    if (localStorage.getItem('color-theme') === 'light') {
+                        document.documentElement.classList.add('dark');
+                        localStorage.setItem('color-theme', 'dark');
+                    } else {
+                        document.documentElement.classList.remove('dark');
+                        localStorage.setItem('color-theme', 'light');
+                    }
                 } else {
-                    document.documentElement.classList.remove('dark');
-                    localStorage.setItem('color-theme', 'light');
+                    if (document.documentElement.classList.contains('dark')) {
+                        document.documentElement.classList.remove('dark');
+                        localStorage.setItem('color-theme', 'light');
+                    } else {
+                        document.documentElement.classList.add('dark');
+                        localStorage.setItem('color-theme', 'dark');
+                    }
                 }
-            // if NOT set via local storage previously
-            } else {
-                if (document.documentElement.classList.contains('dark')) {
-                    document.documentElement.classList.remove('dark');
-                    localStorage.setItem('color-theme', 'light');
-                } else {
-                    document.documentElement.classList.add('dark');
-                    localStorage.setItem('color-theme', 'dark');
-                }
-            }
-        });
+            });
+        }
     </script>
     @stack('scripts')
 </body>

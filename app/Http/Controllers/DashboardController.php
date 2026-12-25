@@ -17,8 +17,8 @@ class DashboardController extends Controller
         // 2. Antrian (Baru) -> Status 0 (Diterima/Baru)
         $antrianBaru = TransOrder::where('order_status', 0)->count();
 
-        // 3. Selesai (Diambil) -> Status 2 atau has pickup
-        $selesaiDiambil = TransOrder::whereHas('pickup')->orWhere('order_status', '>=', 1)->count();
+        // 3. Selesai (Diambil) -> Hanya pesanan yang benar-benar sudah memiliki record pickup
+        $selesaiDiambil = TransOrder::whereHas('pickup')->count();
 
         // 4. Hari Ini -> Transaksi masuk hari ini
         $hariIni = TransOrder::whereDate('order_date', Carbon::today())->count();

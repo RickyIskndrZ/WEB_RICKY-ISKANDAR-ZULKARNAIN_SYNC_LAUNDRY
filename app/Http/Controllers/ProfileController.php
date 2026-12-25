@@ -22,22 +22,20 @@ class ProfileController extends Controller
     {
         $request->validate([
             'current_password' => 'required|string',
-            'password' => 'required|string|min:6|confirmed',
+            'password' => 'required|string|min:8|confirmed',
         ], [
             'password.confirmed' => 'Konfirmasi password baru tidak cocok.',
-            'password.min' => 'Password baru minimal 6 karakter.'
+            'password.min' => 'Password baru minimal 8 karakter.',
         ]);
 
         $user = auth()->user();
 
-        // Verifikasi password saat ini
-        if (!Hash::check($request->current_password, $user->password)) {
+        if (! Hash::check($request->current_password, $user->password)) {
             return back()->withErrors(['current_password' => 'Password saat ini tidak sesuai.']);
         }
 
-        // Update password baru
         $user->update([
-            'password' => Hash::make($request->password)
+            'password' => $request->password,
         ]);
 
         return back()->with('success', 'Password berhasil diperbarui!');
@@ -52,16 +50,24 @@ class ProfileController extends Controller
             'photo' => 'required|image|mimes:jpeg,png,jpg|max:2048',
         ]);
 
+        if (getenv('VERCEL') || isset($_ENV['VERCEL'])) {
+            return back()->withErrors(['photo' => 'Unggah foto profil lokal tidak tersedia pada lingkungan serverless Vercel.']);
+        }
+
         $user = auth()->user();
-        
+
         if ($request->hasFile('photo')) {
-            $file = $request->file('photo');
-            $filename = 'user_' . $user->id . '.jpg';
-            
-            // Simpan atau replace file dengan nama yang sama di direktori profile_photos
-            $file->storeAs('public/profile_photos', $filename);
-            
-            return back()->with('success', 'Foto profil berhasil diperbarui!');
+            try {
+                $file = $request->file('photo');
+                $filename = 'user_'.$user->id.'.jpg';
+
+                // Simpan ke disk 'public' agar cocok dengan symlink public/storage/profile_photos
+                $file->storeAs('profile_photos', $filename, 'public');
+
+                return back()->with('success', 'Foto profil berhasil diperbarui!');
+            } catch (\Throwable $e) {
+                return back()->withErrors(['photo' => 'Gagal menyimpan foto profil. Pastikan direktori storage dapat ditulis.']);
+            }
         }
 
         return back()->withErrors(['photo' => 'Gagal mengunggah foto.']);

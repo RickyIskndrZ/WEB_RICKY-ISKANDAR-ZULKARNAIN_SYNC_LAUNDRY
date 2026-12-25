@@ -29,7 +29,7 @@ class User extends Authenticatable
 
     public function level()
     {
-        return $this->belongsTo(Level::class, 'id_level');
+        return $this->belongsTo(Level::class, 'id_level')->withTrashed();
     }
 
     /**
@@ -50,7 +50,6 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
     }

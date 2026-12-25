@@ -1,0 +1,16 @@
+/vendor
+/node_modules
+/public/hot
+/public/storage
+/storage/logs/*
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/.git
+/.env
+/.env.*
+/tests
+/phpunit.xml
+/dockerfile
+/.dockerignore
+/start.sh

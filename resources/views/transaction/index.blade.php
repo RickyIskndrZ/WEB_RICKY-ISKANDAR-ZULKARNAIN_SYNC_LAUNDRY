@@ -82,8 +82,8 @@
                     </td>
                     
                     <td class="py-5 px-6">
-                        <p class="font-semibold text-[var(--color-text-main)] text-base">{{ $order->customer->customer_name }}</p>
-                        <p class="text-sm text-slate-400 mt-1">{{ $order->customer->phone }}</p>
+                        <p class="font-semibold text-[var(--color-text-main)] text-base">{{ $order->customer?->customer_name ?? 'Pelanggan Tidak Diketahui' }}</p>
+                        <p class="text-sm text-slate-400 mt-1">{{ $order->customer?->phone ?? '-' }}</p>
                     </td>
                     
                     <td class="py-5 px-6 text-[var(--color-text-muted)] text-sm">

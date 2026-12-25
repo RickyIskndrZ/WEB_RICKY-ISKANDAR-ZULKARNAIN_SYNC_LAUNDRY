@@ -14,7 +14,7 @@
         <h1 class="text-3xl font-bold text-[var(--color-text-main)] tracking-tight flex items-center gap-2">
             <i data-lucide="scale" class="w-8 h-8 text-[var(--color-primary)]"></i> Penimbangan Cucian
         </h1>
-        <p class="text-[var(--color-text-muted)] mt-2 text-base">Perbarui berat aktual untuk pesanan <span class="font-bold text-[var(--color-text-main)]">{{ $order->order_code }}</span> - {{ $order->customer->customer_name }}</p>
+        <p class="text-[var(--color-text-muted)] mt-2 text-base">Perbarui berat aktual untuk pesanan <span class="font-bold text-[var(--color-text-main)]">{{ $order->order_code }}</span> - {{ $order->customer?->customer_name ?? 'Pelanggan Tidak Diketahui' }}</p>
     </div>
     
     <div>
@@ -62,7 +62,7 @@
                             </thead>
                             <tbody id="itemsContainer">
                                 @foreach($order->details as $index => $detail)
-                                <tr class="border-b border-slate-50 last:border-0 weighing-item" data-price="{{ $detail->service->price }}">
+                                <tr class="border-b border-slate-50 last:border-0 weighing-item" data-price="{{ $detail->service?->price ?? 0 }}">
                                     <td class="py-4 px-5 font-semibold text-[var(--color-text-main)]">
                                         {{ $detail->service?->service_name ?? "Layanan Tidak Diketahui" }}
                                     </td>
@@ -73,10 +73,10 @@
                                         </div>
                                     </td>
                                     <td class="py-4 px-5 text-right font-medium text-[var(--color-text-muted)]">
-                                        Rp {{ number_format($detail->service->price, 0, ',', '.') }}
+                                        Rp {{ number_format($detail->service?->price ?? 0, 0, ',', '.') }}
                                     </td>
                                     <td class="py-4 px-5 text-right font-bold text-[var(--color-primary)] subtotal-text">
-                                        Rp {{ number_format($detail->qty * $detail->service->price, 0, ',', '.') }}
+                                        Rp {{ number_format($detail->qty * ($detail->service?->price ?? 0), 0, ',', '.') }}
                                     </td>
                                 </tr>
                                 @endforeach

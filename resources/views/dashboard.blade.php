@@ -142,10 +142,12 @@
                         <h2 class="text-lg font-bold text-[var(--color-text-main)]">Transaksi Terbaru</h2>
                         <p class="text-xs text-[var(--color-text-muted)]">7 transaksi terakhir</p>
                     </div>
+                    @if(in_array(auth()->user()->level?->level_name, ['Administrator', 'Operator']))
                     <a href="{{ route('transaction.index') }}"
                         class="text-sm font-semibold text-[var(--color-primary)] hover:text-emerald-700 flex items-center gap-1 transition-colors">
                         Lihat semua <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </a>
+                    @endif
                 </div>
 
                 <div class="overflow-x-auto">
@@ -170,7 +172,7 @@
                                         </span>
                                     </td>
                                     <td class="py-4 px-6 text-[var(--color-text-main)] font-medium">
-                                        {{ $order->customer->customer_name }}
+                                        {{ $order->customer?->customer_name ?? 'Pelanggan Tidak Diketahui' }}
                                     </td>
                                     <td class="py-4 px-6 font-bold text-[var(--color-primary)]">
                                         Rp {{ number_format($order->total, 0, ',', '.') }}
@@ -211,6 +213,7 @@
         <!-- Right Col (Sidebar Widgets) -->
         <div class="md:col-span-1 lg:col-span-1 space-y-6">
 
+            @if(in_array(auth()->user()->level?->level_name, ['Administrator', 'Operator']))
             <!-- Aksi Cepat -->
             <div class="bg-[var(--color-bg-light)] rounded-2xl border border-[var(--color-border)] shadow-sm p-6">
                 <h3 class="text-sm font-bold text-[var(--color-text-main)] mb-4">Aksi Cepat</h3>
@@ -223,12 +226,26 @@
                         class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-[var(--color-bg-light)] border border-[var(--color-border)] text-[var(--color-text-main)] font-semibold rounded-xl hover:bg-[var(--color-bg-muted)] transition-colors">
                         <i data-lucide="package" class="w-5 h-5 text-[var(--color-primary)]"></i> Proses Pickup
                     </a>
+                    @if(auth()->user()->level?->level_name === 'Administrator')
                     <a href="{{ route('customer.create') }}"
                         class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-[var(--color-bg-light)] border border-[var(--color-border)] text-[var(--color-text-main)] font-semibold rounded-xl hover:bg-[var(--color-bg-muted)] transition-colors">
                         <i data-lucide="user-plus" class="w-5 h-5 text-[var(--color-primary)]"></i> Tambah Pelanggan
                     </a>
+                    @endif
                 </div>
             </div>
+            @elseif(auth()->user()->level?->level_name === 'Pimpinan')
+            <!-- Aksi Cepat Pimpinan -->
+            <div class="bg-[var(--color-bg-light)] rounded-2xl border border-[var(--color-border)] shadow-sm p-6">
+                <h3 class="text-sm font-bold text-[var(--color-text-main)] mb-4">Aksi Cepat</h3>
+                <div class="space-y-3">
+                    <a href="{{ route('report.index') }}"
+                        class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-[var(--color-primary)] text-white font-bold rounded-xl hover:bg-emerald-600 shadow-[0_4px_14px_0_rgba(16,185,129,0.39)] transition-all">
+                        <i data-lucide="bar-chart-3" class="w-5 h-5"></i> Lihat Laporan Omzet
+                    </a>
+                </div>
+            </div>
+            @endif
 
             <!-- Info Sistem -->
             <div class="bg-[var(--color-bg-light)] rounded-2xl border border-[var(--color-border)] shadow-sm p-6">
@@ -237,7 +254,7 @@
                     <div class="flex justify-left items-center text-sm py-1">
                         <span class="text-[var(--color-text-muted)]">Role -> </span>
                         <span class="font-bold text-[var(--color-text-main)]">
-                            {{ auth()->user()->level->level_name ?? 'User' }}</span>
+                            {{ auth()->user()->level?->level_name ?? 'User' }}</span>
                     </div>
                     <div class="flex justify-left items-center text-sm py-1">
                         <span class="text-[var(--color-text-muted)]">Login sebagai -> </span>

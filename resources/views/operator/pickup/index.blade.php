@@ -26,20 +26,6 @@
     </div>
 </div>
 
-@if(session('success'))
-<div class="bg-emerald-50 text-emerald-600 p-4 rounded-lg text-sm mb-6 flex gap-3 items-start border border-emerald-100">
-    <i data-lucide="check-circle" class="w-5 h-5 shrink-0"></i>
-    <span>{{ session('success') }}</span>
-</div>
-@endif
-
-@if($errors->any())
-<div class="bg-red-50 text-red-500 p-4 rounded-lg text-sm mb-6 flex gap-3 items-start border border-red-100">
-    <i data-lucide="alert-circle" class="w-5 h-5 shrink-0"></i>
-    <span>{{ $errors->first() }}</span>
-</div>
-@endif
-
 <div class="card overflow-hidden p-0">
     <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
@@ -57,8 +43,8 @@
                 <tr class="border-b border-slate-50 last:border-0 hover:bg-[var(--color-bg-muted)]/50 transition-colors">
                     <td class="py-4 px-6 font-medium text-[var(--color-text-main)]">{{ $order->order_code }}</td>
                     <td class="py-4 px-6">
-                        <p class="font-medium text-[var(--color-text-main)]">{{ $order->customer->customer_name }}</p>
-                        <p class="text-xs text-[var(--color-text-muted)]">{{ $order->customer->phone }}</p>
+                        <p class="font-medium text-[var(--color-text-main)]">{{ $order->customer?->customer_name ?? 'Pelanggan Tidak Diketahui' }}</p>
+                        <p class="text-xs text-[var(--color-text-muted)]">{{ $order->customer?->phone ?? '-' }}</p>
                     </td>
                     <td class="py-4 px-6">{{ \Carbon\Carbon::parse($order->order_date)->format('d M Y, H:i') }}</td>
                     <td class="py-4 px-6">

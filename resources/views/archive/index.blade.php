@@ -86,7 +86,7 @@
                                 </div>
                                 <div class="flex items-center gap-1.5 text-sm text-[var(--color-text-muted)]">
                                     <i data-lucide="user" class="w-4 h-4"></i>
-                                    <span>{{ $order->customer->customer_name }}</span>
+                                    <span>{{ $order->customer?->customer_name ?? 'Pelanggan Tidak Diketahui' }}</span>
                                 </div>
                             </div>
                         </div>
@@ -107,8 +107,12 @@
                     </td>
                     
                     <td class="py-5 px-6 text-[var(--color-text-muted)] text-sm">
-                        <p class="font-semibold">{{ \Carbon\Carbon::parse($order->pickup->pickup_date)->format('j/n/Y') }}</p>
-                        <p class="text-slate-400 text-xs">{{ \Carbon\Carbon::parse($order->pickup->pickup_date)->format('H:i:s') }}</p>
+                        @if($order->pickup?->pickup_date)
+                            <p class="font-semibold">{{ \Carbon\Carbon::parse($order->pickup->pickup_date)->format('j/n/Y') }}</p>
+                            <p class="text-slate-400 text-xs">{{ \Carbon\Carbon::parse($order->pickup->pickup_date)->format('H:i:s') }}</p>
+                        @else
+                            <p class="text-slate-400">—</p>
+                        @endif
                     </td>
 
                     <td class="py-5 px-6 text-[var(--color-text-muted)] text-sm">

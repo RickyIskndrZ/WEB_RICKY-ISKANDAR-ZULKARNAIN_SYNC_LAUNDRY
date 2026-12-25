@@ -57,9 +57,9 @@
                     <div class="mb-4">
                         <div class="flex items-center gap-2 mb-1">
                             <div class="w-6 h-6 rounded-md bg-[var(--color-primary)] text-white flex items-center justify-center shrink-0">
-                                <span class="text-xs font-bold">{{ substr($order->customer->customer_name, 0, 1) }}</span>
+                                <span class="text-xs font-bold">{{ substr($order->customer?->customer_name ?? '?', 0, 1) }}</span>
                             </div>
-                            <h3 class="font-bold text-[var(--color-text-main)]">{{ $order->customer->customer_name }}</h3>
+                            <h3 class="font-bold text-[var(--color-text-main)]">{{ $order->customer?->customer_name ?? 'Pelanggan Tidak Diketahui' }}</h3>
                         </div>
                         
                         <div class="flex justify-between items-center text-xs pl-8">
@@ -145,9 +145,9 @@
                     <div class="mb-4">
                         <div class="flex items-center gap-2 mb-1">
                             <div class="w-6 h-6 rounded-md bg-[var(--color-primary)] text-white flex items-center justify-center shrink-0">
-                                <span class="text-xs font-bold">{{ substr($order->customer->customer_name, 0, 1) }}</span>
+                                <span class="text-xs font-bold">{{ substr($order->customer?->customer_name ?? '?', 0, 1) }}</span>
                             </div>
-                            <h3 class="font-bold text-[var(--color-text-main)]">{{ $order->customer->customer_name }}</h3>
+                            <h3 class="font-bold text-[var(--color-text-main)]">{{ $order->customer?->customer_name ?? 'Pelanggan Tidak Diketahui' }}</h3>
                         </div>
                         
                         <div class="pl-8 space-y-1">

@@ -21,8 +21,8 @@
             <div class="grid grid-cols-2 gap-4 mb-6 text-sm">
                 <div>
                     <p class="text-[var(--color-text-muted)] mb-1">Pelanggan</p>
-                    <p class="font-medium text-[var(--color-text-main)]">{{ $order->customer->customer_name }}</p>
-                    <p class="text-[var(--color-text-muted)]">{{ $order->customer->phone }}</p>
+                    <p class="font-medium text-[var(--color-text-main)]">{{ $order->customer?->customer_name ?? 'Pelanggan Tidak Diketahui' }}</p>
+                    <p class="text-[var(--color-text-muted)]">{{ $order->customer?->phone ?? '-' }}</p>
                 </div>
                 <div>
                     <p class="text-[var(--color-text-muted)] mb-1">Waktu Masuk</p>

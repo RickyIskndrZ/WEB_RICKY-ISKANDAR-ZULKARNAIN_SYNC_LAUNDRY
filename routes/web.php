@@ -53,9 +53,9 @@ Route::middleware('auth')->group(function () {
 
     /**
      * MODUL TRACKING (Pelacakan Laundry)
-     * Prefix 'tracking' berarti semua URL di bawah ini akan berawalan /tracking/...
+     * Hanya Administrator & Operator yang dapat mengakses modul operasional tracking.
      */
-    Route::prefix('tracking')->name('tracking.')->group(function () {
+    Route::middleware('role:admin,operator')->prefix('tracking')->name('tracking.')->group(function () {
         // Halaman daftar pelacakan laundry
         Route::get('/', [\App\Http\Controllers\TrackingController::class, 'index'])->name('index');
         
@@ -118,11 +118,13 @@ Route::middleware('auth')->group(function () {
     });
     
     /**
-     * ZONA ARSIP (Bisa diakses semua peran yang sudah login)
-     * Halaman tempat "Sampah" atau transaksi yang dibatalkan disimpan sementara (Soft Delete).
+     * ZONA ARSIP (Admin & Operator)
+     * Halaman riwayat transaksi yang sudah diambil pelanggan.
      */
-    Route::get('/archive', [\App\Http\Controllers\ArchiveController::class, 'index'])->name('archive.index');
-    Route::delete('/archive/reset-all', [\App\Http\Controllers\ArchiveController::class, 'resetAll'])->name('archive.resetAll'); // Mengosongkan seluruh arsip
-    Route::post('/archive/{id}/cancel', [\App\Http\Controllers\ArchiveController::class, 'cancel'])->name('archive.cancel'); // Membatalkan transaksi (dilempar ke arsip)
-    Route::delete('/archive/{id}', [\App\Http\Controllers\ArchiveController::class, 'destroy'])->name('archive.destroy');    // Menghapus permanen dari arsip
+    Route::middleware('role:admin,operator')->group(function () {
+        Route::get('/archive', [\App\Http\Controllers\ArchiveController::class, 'index'])->name('archive.index');
+        Route::delete('/archive/reset-all', [\App\Http\Controllers\ArchiveController::class, 'resetAll'])->name('archive.resetAll'); // Mengosongkan seluruh arsip
+        Route::post('/archive/{id}/cancel', [\App\Http\Controllers\ArchiveController::class, 'cancel'])->name('archive.cancel'); // Membatalkan status diambil (kembalikan ke tracking)
+        Route::delete('/archive/{id}', [\App\Http\Controllers\ArchiveController::class, 'destroy'])->name('archive.destroy');    // Menghapus permanen dari arsip
+    });
 });

@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-
 use App\Models\Customer;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class CustomerController extends Controller
 {
@@ -21,15 +21,20 @@ class CustomerController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'customer_name' => 'required|string|max:255',
-            'phone' => 'required|string|max:20|unique:customer,phone',
+            'phone' => [
+                'required',
+                'string',
+                'max:20',
+                Rule::unique('customer', 'phone')->whereNull('deleted_at'),
+            ],
             'address' => 'required|string',
         ], [
-            'phone.unique' => 'Nomor Handphone Sudah terdaftar'
+            'phone.unique' => 'Nomor Handphone Sudah terdaftar',
         ]);
 
-        Customer::create($request->all());
+        Customer::create($validated);
         return redirect()->route('customer.index')->with('success', 'Pelanggan berhasil ditambahkan.');
     }
 
@@ -40,15 +45,20 @@ class CustomerController extends Controller
 
     public function update(Request $request, Customer $customer)
     {
-        $request->validate([
+        $validated = $request->validate([
             'customer_name' => 'required|string|max:255',
-            'phone' => 'required|string|max:20|unique:customer,phone,' . $customer->id,
+            'phone' => [
+                'required',
+                'string',
+                'max:20',
+                Rule::unique('customer', 'phone')->ignore($customer->id)->whereNull('deleted_at'),
+            ],
             'address' => 'required|string',
         ], [
-            'phone.unique' => 'Pelanggan Sudah terdaftar'
+            'phone.unique' => 'Nomor Handphone Sudah terdaftar',
         ]);
 
-        $customer->update($request->all());
+        $customer->update($validated);
         return redirect()->route('customer.index')->with('success', 'Pelanggan berhasil diperbarui.');
     }
 

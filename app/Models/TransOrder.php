@@ -35,7 +35,7 @@ class TransOrder extends Model
      */
     public function customer()
     {
-        return $this->belongsTo(Customer::class, 'id_customer');
+        return $this->belongsTo(Customer::class, 'id_customer')->withTrashed();
     }
 
     /**
@@ -62,15 +62,15 @@ class TransOrder extends Model
      * ACCESSOR: Catatan (Note)
      * Mengambil catatan global pesanan dari detail layanan pertama.
      */
-    public function getNoteAttribute()
+    public function getNoteAttribute(): string
     {
         $detail = $this->details->first();
-        return $detail ? $detail->notes : '';
+        return (string) ($detail?->notes ?? '');
     }
 
-    public function getTaxAttribute()
+    public function getTaxAttribute(): int
     {
         $sumSubtotal = $this->details->sum('subtotal');
-        return max(0, $this->total - $sumSubtotal);
+        return (int) max(0, $this->total - $sumSubtotal);
     }
 }
