@@ -31,7 +31,7 @@ Route::get('/', function () {
  * - POST /logout: Proses saat tombol "Keluar" ditekan (menghancurkan sesi pengguna).
  */
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-Route::post('/login', [AuthController::class, 'login']);
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 /**

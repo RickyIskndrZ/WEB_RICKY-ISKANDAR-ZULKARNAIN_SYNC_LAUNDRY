@@ -405,6 +405,7 @@ class LaundryBugFixTest extends TestCase
 
         $this->assertSame(JSON_ERROR_NONE, json_last_error(), json_last_error_msg());
         $this->assertEquals(2, $decoded['version']);
+        $this->assertSame(['sin1'], $decoded['regions']);
         $this->assertSame('public', $decoded['outputDirectory']);
         $this->assertArrayHasKey('api/index.php', $decoded['functions']);
         $routeSources = array_column($decoded['routes'], 'src');
@@ -413,5 +414,57 @@ class LaundryBugFixTest extends TestCase
         $this->assertSame('cookie', $decoded['env']['SESSION_DRIVER']);
         $this->assertSame('sync', $decoded['env']['QUEUE_CONNECTION']);
         $this->assertSame('stderr', $decoded['env']['LOG_CHANNEL']);
+    }
+
+    public function test_security_headers_are_attached(): void
+    {
+        $response = $this->get('/login');
+        $response->assertOk()
+            ->assertHeader('X-Content-Type-Options', 'nosniff')
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN')
+            ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
+            ->assertHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+    }
+
+    public function test_login_is_rate_limited(): void
+    {
+        for ($i = 0; $i < 5; $i++) {
+            $this->post('/login', [
+                'email' => 'admin@laundry.test',
+                'password' => 'wrong-password',
+            ])->assertRedirect();
+        }
+
+        $this->post('/login', [
+            'email' => 'admin@laundry.test',
+            'password' => 'wrong-password',
+        ])->assertStatus(429);
+    }
+
+    public function test_pickup_order_id_is_unique(): void
+    {
+        $order = TransOrder::create([
+            'id_customer' => $this->customer->id,
+            'order_code' => 'LAUNDRY-UNIQUE-PICKUP',
+            'order_date' => now(),
+            'order_end_date' => now()->addDays(1),
+            'order_status' => 2,
+            'total' => 10000,
+            'order_pay' => 10000,
+            'order_change' => 0,
+        ]);
+
+        $order->pickup()->create([
+            'id_customer' => $this->customer->id,
+            'pickup_date' => now(),
+        ]);
+
+        $this->expectException(\Illuminate\Database\QueryException::class);
+
+        \App\Models\TransLaundryPickup::create([
+            'id_order' => $order->id,
+            'id_customer' => $this->customer->id,
+            'pickup_date' => now(),
+        ]);
     }
 }

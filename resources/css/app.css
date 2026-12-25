@@ -41,6 +41,16 @@
     body {
         @apply bg-[var(--color-bg-muted)] text-[var(--color-text-main)] font-sans antialiased selection:bg-primary selection:text-white transition-colors duration-300;
     }
+
+    .dark input:-webkit-autofill,
+    .dark input:-webkit-autofill:hover,
+    .dark input:-webkit-autofill:focus,
+    .dark input:-webkit-autofill:active {
+        -webkit-box-shadow: 0 0 0 30px #0f172a inset !important;
+        -webkit-text-fill-color: #f8fafc !important;
+        caret-color: #f8fafc;
+        transition: background-color 9999s ease-in-out 0s;
+    }
 }
 
 @layer components {

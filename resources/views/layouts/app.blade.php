@@ -25,14 +25,20 @@
              Halaman lain (seperti halaman Kasir) hanya perlu mengisi bagian "Konten" 
              saja, sehingga kita tidak perlu menulis ulang Sidebar di setiap file! -->
 
-        <!-- Sidebar -->
-        <aside class="w-72 bg-[var(--color-bg-light)] border-r border-[var(--color-border)] hidden md:flex flex-col sticky top-0 h-screen shrink-0 transition-colors duration-300 print:hidden">
+        <!-- Mobile Sidebar Backdrop -->
+        <div id="mobile-sidebar-backdrop" class="fixed inset-0 bg-slate-950/50 backdrop-blur-xs z-40 hidden md:hidden print:hidden"></div>
+
+        <!-- Sidebar (single source of truth: slide-over drawer on mobile, sticky on desktop) -->
+        <aside id="app-sidebar" class="fixed md:sticky inset-y-0 left-0 z-50 w-72 bg-[var(--color-bg-light)] border-r border-[var(--color-border)] flex flex-col h-screen shrink-0 -translate-x-full md:translate-x-0 transition-transform duration-300 md:transition-colors print:hidden">
             <!-- Logo -->
-            <div class="h-16 flex items-center px-6 border-b border-[var(--color-border)] shrink-0">
+            <div class="h-16 flex items-center justify-between px-6 border-b border-[var(--color-border)] shrink-0">
                 <div class="flex items-center gap-2">
                     <div class="w-8 h-8 rounded-lg bg-[var(--color-primary)] flex items-center justify-center text-white font-bold">L</div>
                     <span class="font-bold text-lg tracking-tight">Laundry<span class="text-[var(--color-primary)]">Sync</span></span>
                 </div>
+                <button type="button" id="mobile-menu-close" aria-label="Tutup menu" class="p-1.5 rounded-lg text-[var(--color-text-muted)] hover:bg-[var(--color-bg-muted)] md:hidden">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
             </div>
             
             <!-- User Profile (Pojok Kiri Atas) -->
@@ -124,8 +130,11 @@
     <div class="flex-1 flex flex-col min-w-0 min-h-screen">
         <!-- Top Navbar -->
         @auth
-        <header class="bg-[var(--color-bg-light)] border-b border-[var(--color-border)] h-16 flex items-center justify-between px-4 sm:px-6 sticky top-0 z-40 transition-colors duration-300 print:hidden">
-            <div class="flex items-center gap-2 md:hidden">
+        <header class="bg-[var(--color-bg-light)] border-b border-[var(--color-border)] h-16 flex items-center justify-between px-4 sm:px-6 sticky top-0 z-30 transition-colors duration-300 print:hidden">
+            <div class="flex items-center gap-2.5 md:hidden">
+                <button type="button" id="mobile-menu-open" aria-label="Buka menu navigasi" class="p-2 -ml-2 rounded-lg text-[var(--color-text-muted)] hover:bg-[var(--color-bg-muted)] hover:text-[var(--color-text-main)] transition-colors">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
                 <div class="w-8 h-8 rounded-lg bg-[var(--color-primary)] flex items-center justify-center text-white font-bold">L</div>
                 <span class="font-bold text-lg tracking-tight">Laundry<span class="text-[var(--color-primary)]">Sync</span></span>
             </div>
@@ -230,6 +239,33 @@
                 }
             });
         }
+
+        // Mobile Sidebar Drawer Logic
+        var sidebar = document.getElementById('app-sidebar');
+        var backdrop = document.getElementById('mobile-sidebar-backdrop');
+        var openMenuBtn = document.getElementById('mobile-menu-open');
+        var closeMenuBtn = document.getElementById('mobile-menu-close');
+
+        function openMobileMenu() {
+            if (!sidebar || !backdrop) return;
+            sidebar.classList.remove('-translate-x-full');
+            backdrop.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeMobileMenu() {
+            if (!sidebar || !backdrop) return;
+            sidebar.classList.add('-translate-x-full');
+            backdrop.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        if (openMenuBtn) openMenuBtn.addEventListener('click', openMobileMenu);
+        if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMobileMenu);
+        if (backdrop) backdrop.addEventListener('click', closeMobileMenu);
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeMobileMenu();
+        });
     </script>
     @stack('scripts')
 </body>

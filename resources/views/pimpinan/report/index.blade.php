@@ -26,7 +26,7 @@
         <div class="flex flex-col h-full justify-between">
             <div class="flex items-center justify-between mb-4">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-500 flex items-center justify-center">
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-500/15 text-blue-500 dark:text-blue-400 flex items-center justify-center">
                         <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
                     </div>
                     <p class="text-sm font-medium text-[var(--color-text-muted)]">Rata-rata Penjualan</p>
@@ -38,11 +38,11 @@
                 <p class="text-xs text-[var(--color-text-muted)]" id="avgSalesLabel">Per Hari</p>
             </div>
             
-            <div class="mt-4 flex gap-1 bg-slate-100 p-1 rounded-lg border border-[var(--color-border)] shadow-inner">
+            <div class="mt-4 flex gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-lg border border-[var(--color-border)] shadow-inner">
                 <button class="avg-toggle-btn flex-1 px-2 py-1 text-xs font-medium rounded-md transition-all shadow-sm bg-[var(--color-primary)] text-white" data-mode="harian" onclick="updateAvg('harian')">Hari</button>
-                <button class="avg-toggle-btn flex-1 px-2 py-1 text-xs font-medium rounded-md transition-all bg-transparent text-[var(--color-text-muted)] hover:bg-slate-200" data-mode="mingguan" onclick="updateAvg('mingguan')">Pekan</button>
-                <button class="avg-toggle-btn flex-1 px-2 py-1 text-xs font-medium rounded-md transition-all bg-transparent text-[var(--color-text-muted)] hover:bg-slate-200" data-mode="bulanan" onclick="updateAvg('bulanan')">Bulan</button>
-                <button class="avg-toggle-btn flex-1 px-2 py-1 text-xs font-medium rounded-md transition-all bg-transparent text-[var(--color-text-muted)] hover:bg-slate-200" data-mode="tahunan" onclick="updateAvg('tahunan')">Tahun</button>
+                <button class="avg-toggle-btn flex-1 px-2 py-1 text-xs font-medium rounded-md transition-all bg-transparent text-[var(--color-text-muted)] hover:bg-slate-200 dark:hover:bg-slate-700" data-mode="mingguan" onclick="updateAvg('mingguan')">Pekan</button>
+                <button class="avg-toggle-btn flex-1 px-2 py-1 text-xs font-medium rounded-md transition-all bg-transparent text-[var(--color-text-muted)] hover:bg-slate-200 dark:hover:bg-slate-700" data-mode="bulanan" onclick="updateAvg('bulanan')">Bulan</button>
+                <button class="avg-toggle-btn flex-1 px-2 py-1 text-xs font-medium rounded-md transition-all bg-transparent text-[var(--color-text-muted)] hover:bg-slate-200 dark:hover:bg-slate-700" data-mode="tahunan" onclick="updateAvg('tahunan')">Tahun</button>
             </div>
         </div>
     </div>
@@ -61,7 +61,7 @@
     
     <div class="card bg-[var(--color-bg-light)]">
         <div class="flex items-center gap-4">
-            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-500 flex items-center justify-center">
+            <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-500/15 text-blue-500 dark:text-blue-400 flex items-center justify-center">
                 <i data-lucide="check-circle" class="w-6 h-6"></i>
             </div>
             <div>
@@ -81,11 +81,11 @@
         </div>
         
         <!-- Toggle Buttons -->
-        <div class="inline-flex bg-slate-100 p-1 rounded-lg border border-[var(--color-border)] shadow-inner">
-            <button class="chart-toggle-btn px-4 py-1.5 text-sm font-medium rounded-md transition-all shadow-sm bg-[var(--color-primary)] text-white" data-mode="harian" onclick="initChart('harian')">Harian</button>
-            <button class="chart-toggle-btn px-4 py-1.5 text-sm font-medium rounded-md transition-all bg-transparent text-[var(--color-text-muted)] hover:bg-slate-200" data-mode="mingguan" onclick="initChart('mingguan')">Mingguan</button>
-            <button class="chart-toggle-btn px-4 py-1.5 text-sm font-medium rounded-md transition-all bg-transparent text-[var(--color-text-muted)] hover:bg-slate-200" data-mode="bulanan" onclick="initChart('bulanan')">Bulanan</button>
-            <button class="chart-toggle-btn px-4 py-1.5 text-sm font-medium rounded-md transition-all bg-transparent text-[var(--color-text-muted)] hover:bg-slate-200" data-mode="tahunan" onclick="initChart('tahunan')">Tahunan</button>
+        <div class="flex sm:inline-flex w-full sm:w-auto bg-slate-100 dark:bg-slate-800 p-1 rounded-lg border border-[var(--color-border)] shadow-inner">
+            <button class="chart-toggle-btn flex-1 sm:flex-none px-2 sm:px-4 py-1.5 text-xs sm:text-sm font-medium rounded-md transition-all shadow-sm bg-[var(--color-primary)] text-white" data-mode="harian" onclick="initChart('harian')">Harian</button>
+            <button class="chart-toggle-btn flex-1 sm:flex-none px-2 sm:px-4 py-1.5 text-xs sm:text-sm font-medium rounded-md transition-all bg-transparent text-[var(--color-text-muted)] hover:bg-slate-200 dark:hover:bg-slate-700" data-mode="mingguan" onclick="initChart('mingguan')">Mingguan</button>
+            <button class="chart-toggle-btn flex-1 sm:flex-none px-2 sm:px-4 py-1.5 text-xs sm:text-sm font-medium rounded-md transition-all bg-transparent text-[var(--color-text-muted)] hover:bg-slate-200 dark:hover:bg-slate-700" data-mode="bulanan" onclick="initChart('bulanan')">Bulanan</button>
+            <button class="chart-toggle-btn flex-1 sm:flex-none px-2 sm:px-4 py-1.5 text-xs sm:text-sm font-medium rounded-md transition-all bg-transparent text-[var(--color-text-muted)] hover:bg-slate-200 dark:hover:bg-slate-700" data-mode="tahunan" onclick="initChart('tahunan')">Tahunan</button>
         </div>
     </div>
     
@@ -143,7 +143,7 @@
             </thead>
             <tbody class="text-sm">
                 @forelse($orders as $order)
-                <tr class="border-b border-slate-50 last:border-0 hover:bg-[var(--color-bg-muted)]/50 transition-colors">
+                <tr class="border-b border-slate-100 dark:border-slate-800 last:border-0 hover:bg-[var(--color-bg-muted)]/50 transition-colors">
                     <td class="py-4 px-6 text-[var(--color-text-muted)]">{{ optional($order->pickup)->pickup_date ? \Carbon\Carbon::parse($order->pickup->pickup_date)->format('d M Y, H:i') : '-' }}</td>
                     <td class="py-4 px-6 font-medium text-[var(--color-text-main)]">{{ $order->order_code }}</td>
                     <td class="py-4 px-6">{{ $order->customer?->customer_name ?? 'Pelanggan Tidak Diketahui' }}</td>
@@ -185,6 +185,7 @@
     const chartData = @json($chartData);
     const avgData = @json($avgData);
     let revenueChart;
+    let currentChartMode = 'harian';
 
     function updateAvg(mode) {
         let value = avgData[mode] || 0;
@@ -200,15 +201,21 @@
         document.querySelectorAll('.avg-toggle-btn').forEach(btn => {
             if(btn.dataset.mode === mode) {
                 btn.classList.add('bg-[var(--color-primary)]', 'text-white', 'shadow-sm');
-                btn.classList.remove('bg-transparent', 'text-[var(--color-text-muted)]', 'hover:bg-slate-200');
+                btn.classList.remove('bg-transparent', 'text-[var(--color-text-muted)]', 'hover:bg-slate-200', 'dark:hover:bg-slate-700');
             } else {
                 btn.classList.remove('bg-[var(--color-primary)]', 'text-white', 'shadow-sm');
-                btn.classList.add('bg-transparent', 'text-[var(--color-text-muted)]', 'hover:bg-slate-200');
+                btn.classList.add('bg-transparent', 'text-[var(--color-text-muted)]', 'hover:bg-slate-200', 'dark:hover:bg-slate-700');
             }
         });
     }
 
     function initChart(mode = 'harian') {
+        currentChartMode = mode;
+        const isDark = document.documentElement.classList.contains('dark');
+        const gridColor = isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(148, 163, 184, 0.18)';
+        const tickColor = isDark ? '#94a3b8' : '#64748b';
+        const pointBg = isDark ? '#0f172a' : '#ffffff';
+
         const ctx = document.getElementById('revenueChart').getContext('2d');
         const data = chartData[mode];
         
@@ -258,7 +265,7 @@
                     borderWidth: 3,
                     fill: true,
                     tension: 0.4, // Kurva mulus
-                    pointBackgroundColor: '#ffffff',
+                    pointBackgroundColor: pointBg,
                     pointBorderColor: '#10b981',
                     pointBorderWidth: 2,
                     pointRadius: 3,
@@ -304,12 +311,12 @@
                     y: {
                         beginAtZero: true,
                         grid: {
-                            color: 'rgba(148, 163, 184, 0.1)', // slate-400 tipis
+                            color: gridColor,
                             drawBorder: false,
                         },
                         ticks: {
                             font: { family: "'Inter', sans-serif", size: 11 },
-                            color: '#64748b',
+                            color: tickColor,
                             callback: function(value) {
                                 if (value >= 1000000) {
                                     return 'Rp ' + (value / 1000000) + ' Jt';
@@ -327,7 +334,7 @@
                         },
                         ticks: {
                             font: { family: "'Inter', sans-serif", size: 11 },
-                            color: '#64748b',
+                            color: tickColor,
                             maxRotation: 45,
                             minRotation: 0,
                             autoSkip: true,
@@ -342,18 +349,23 @@
         document.querySelectorAll('.chart-toggle-btn').forEach(btn => {
             if(btn.dataset.mode === mode) {
                 btn.classList.add('bg-[var(--color-primary)]', 'text-white', 'shadow-sm');
-                btn.classList.remove('bg-transparent', 'text-[var(--color-text-muted)]', 'hover:bg-slate-200');
+                btn.classList.remove('bg-transparent', 'text-[var(--color-text-muted)]', 'hover:bg-slate-200', 'dark:hover:bg-slate-700');
             } else {
                 btn.classList.remove('bg-[var(--color-primary)]', 'text-white', 'shadow-sm');
-                btn.classList.add('bg-transparent', 'text-[var(--color-text-muted)]', 'hover:bg-slate-200');
+                btn.classList.add('bg-transparent', 'text-[var(--color-text-muted)]', 'hover:bg-slate-200', 'dark:hover:bg-slate-700');
             }
         });
     }
 
-    // Initialize chart on page load
+    // Initialize chart on page load and keep colors synced with dark mode toggle
     document.addEventListener('DOMContentLoaded', function() {
         initChart('harian');
         updateAvg('harian');
+
+        const observer = new MutationObserver(() => {
+            initChart(currentChartMode);
+        });
+        observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     });
 </script>
 @endpush
